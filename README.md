@@ -1,26 +1,87 @@
-2027 Planner
+# 2027 Planner ✦
 
-Personal planner 12 modul. Stack: Node.js + Express + SQLite (better-sqlite3) + vanilla JS.
+**A personal space to organize your life, build better habits, and make every day count.**
 
-Menjalankan
+2027 Planner adalah aplikasi perencanaan pribadi berbasis web yang dirancang untuk membantu mengelola aktivitas, membangun kebiasaan, memantau keuangan, dan menyusun tujuan dalam satu tempat.
 
+## ✨ Fitur Utama
+
+- **Personal Dashboard** — Ringkasan aktivitas dan progres harian.
+- **Daily Planning** — Mengatur jadwal dan aktivitas.
+- **Calendar** — Melihat dan mengelola agenda.
+- **Habit Tracker** — Membangun serta memantau kebiasaan.
+- **Money Management** — Mencatat dan mengelola keuangan.
+- **Personal Profile** — Mengelola informasi akun.
+- **12 Integrated Modules** — Berbagai modul perencanaan dalam satu aplikasi.
+
+## 🛠️ Teknologi
+
+| Teknologi | Penggunaan |
+|---|---|
+| Node.js | Runtime |
+| Express.js | Backend framework |
+| SQLite | Database |
+| better-sqlite3 | Database integration |
+| HTML5 & CSS3 | User interface |
+| JavaScript | Frontend interaction |
+| bcrypt | Password hashing |
+
+## 🚀 Menjalankan Proyek
+
+**1. Clone repository**
+```bash
+git clone https://github.com/gitaacahyaaa/2027planner.git
+cd 2027planner
+```
+
+**2. Install dependencies**
+```bash
 npm install
-npm start          # atau: npm run dev (auto-reload)
-Buka http://localhost:3000, daftar akun, lalu pakai. Perlu Node 18+.
+```
 
-Struktur
+**3. Jalankan aplikasi**
+```bash
+npm start
+```
 
-modules.js — sumber tunggal semua modul/tabel/field. Tabel DB, API CRUD, validasi server, dan form UI dibuat dari sini.
-db.js — membuat tabel (SQLite, foreign key aktif, ON DELETE CASCADE dari users).
-server.js — auth, sesi, CRUD generik /api/r/:resource, upload foto, dashboard.
-public/ — index.html, style.css (UI polos, silakan ganti), app.js (router, view generik, kalender, habit, money, dashboard, profil).
-Keamanan & kepemilikan data
+Atau gunakan mode development:
+```bash
+npm run dev
+```
 
-Password: bcrypt. Sesi: token acak di cookie httpOnly + SameSite=Lax, disimpan hash-nya di DB.
-Semua query memfilter user_id dari sesi; referensi antar tabel (ref/image) diverifikasi milik user yang sama.
-Foto di uploads/<user_id>/, hanya bisa diakses lewat /api/files/:id oleh pemiliknya.
-Reset password: link dicetak di console server (belum ada SMTP). Saat NODE_ENV!=production link juga tampil di UI. Sambungkan pengirim email di /api/auth/forgot sebelum deploy.
-Produksi: set NODE_ENV=production, pakai HTTPS, simpan data/ dan uploads/ di volume persisten, backup berkala.
-Menambah / mengubah field
+Buka `http://localhost:3000` di browser.
 
-Edit modules.js. Untuk DB yang sudah ada, tabel tidak otomatis berubah: jalankan ALTER TABLE ... ADD COLUMN atau hapus data/planner.db saat masih development.
+**Persyaratan:** Node.js versi 18 atau lebih baru.
+
+## 📁 Struktur Proyek
+
+```text
+2027planner/
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── modules.js
+├── db.js
+├── server.js
+├── package.json
+└── README.md
+```
+
+## 🔐 Keamanan Data
+
+- Password disimpan menggunakan bcrypt.
+- Autentikasi menggunakan token sesi.
+- Cookie sesi menggunakan httpOnly dan SameSite.
+- Data setiap pengguna dipisahkan berdasarkan kepemilikan akun.
+- Akses file dibatasi untuk pemilik data.
+
+## 🎯 Tujuan Pengembangan
+
+Proyek ini dikembangkan sebagai eksplorasi dalam membangun aplikasi web full-stack, mulai dari perancangan antarmuka, pengelolaan database, autentikasi pengguna, hingga implementasi fitur CRUD.
+
+---
+
+**Developed by [gitaacahyaaa](https://github.com/gitaacahyaaa)**
+
+*Organize your days. Track your growth. Make 2027 count.* ♡
